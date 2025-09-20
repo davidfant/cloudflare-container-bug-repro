@@ -1,0 +1,58 @@
+{
+  "name": "cloudflare-container-bug",
+  "compatibility_date": "2025-08-19",
+  "main": "src/worker.ts",
+
+  "observability": {
+    "enabled": true
+  },
+  "upload_source_maps": true,
+
+  "containers": [
+    {
+      "class_name": "Container",
+
+      "image": "./Dockerfile",
+      "image_build_context": ".",
+
+      "instance_type": "basic",
+      "max_instances": 1
+    }
+  ],
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "CLOUDFLARE_CONTAINER_BUG", "class_name": "Container" }
+    ]
+  },
+
+  "vars": {
+    "PORT": 3000
+  },
+  "env": {
+    "production": {
+      "vars": {
+        "PORT": 3000
+      },
+      "durable_objects": {
+        "bindings": [
+          { "name": "CLOUDFLARE_CONTAINER_BUG", "class_name": "Container" }
+        ]
+      },
+      "containers": [
+        {
+          "name": "cloudflare-container-bug-container",
+          "class_name": "Container",
+
+          "image": "./Dockerfile",
+          "image_build_context": ".",
+
+          "instance_type": "basic",
+          "max_instances": 1
+        }
+      ]
+    }
+  },
+
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Container"] }]
+}
