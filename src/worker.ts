@@ -10,6 +10,6 @@ export class Container extends ContainerClass {
 export default {
   async fetch(req: Request, env: CloudflareBindings) {
     const id = env.CLOUDFLARE_CONTAINER_BUG.idFromName("global");
-    return env.CLOUDFLARE_CONTAINER_BUG.get(id).fetch(req);
+    return env.CLOUDFLARE_CONTAINER_BUG.get(id).fetch(req.clone());
   },
 };
